@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+.template-restaurant.theme-default {
+  --font-heading: 'Inter', sans-serif;
+  --layout: stacked;
+  --radius: 8px;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+.template-restaurant.theme-warm {
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --layout: centered;
+  --radius: 16px;
+  --bg: #fdf6ef;
+  --card-bg: #fffbf7;
+  --border-color: #f1dfcf;
+}
+
+.template-restaurant {
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+.template-restaurant h1,
+.template-restaurant h2,
+.template-restaurant .restaurant-heading {
+  font-family: var(--font-heading);
+}
+
+.template-restaurant.theme-warm .restaurant-header-inner {
+  text-align: center;
+  justify-content: center;
+}
+
+.template-restaurant.theme-warm .restaurant-header-inner .restaurant-meta {
+  justify-content: center;
+}
+
+.template-restaurant .restaurant-card {
+  border-radius: var(--radius);
+  background-color: var(--card-bg, #ffffff);
+  border-color: var(--border-color, #e2e8f0);
+}

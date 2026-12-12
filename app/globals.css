@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 17, 17, 17;
+  --background-rgb: 250, 248, 245;
+  --brand-primary: #18181b;
+  --brand-muted: #52525b;
+  --brand-surface: #ffffff;
+   --font-karla: "Karla Variable", sans-serif;
+  --font-fraunces: "Fraunces Variable", serif;
+  --font-serif: "Playfair Display Variable", serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-karla);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
