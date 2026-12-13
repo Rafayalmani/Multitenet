@@ -4,6 +4,15 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { randomBytes } from "crypto";
+import { uploadToR2 } from "@/lib/r2";
+
+export const runtime = "nodejs";
+
+const CONTENT_TYPES: Record<string, string> = {
+  jpg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+};
 
 function detectSafeImageFormat(buf: Buffer): "jpg" | "png" | "webp" | null {
   if (buf.length < 12) return null;
@@ -36,6 +45,16 @@ function detectSafeImageFormat(buf: Buffer): "jpg" | "png" | "webp" | null {
   }
 
   return null;
+}
+
+function r2IsConfigured(): boolean {
+  return Boolean(
+    process.env.R2_ACCOUNT_ID &&
+      process.env.R2_ACCESS_KEY_ID &&
+      process.env.R2_SECRET_ACCESS_KEY &&
+      process.env.R2_BUCKET &&
+      process.env.R2_PUBLIC_URL
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -77,18 +96,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadDir, { recursive: true });
-
     const ownerPrefix = (session.tenantId || session.userId).replace(/[^a-zA-Z0-9_-]/g, "");
     const randomSuffix = randomBytes(8).toString("hex");
     const filename = `${ownerPrefix}-${Date.now()}-${randomSuffix}.${detectedExt}`;
-    const filePath = path.join(uploadDir, filename);
 
-    await writeFile(filePath, buffer);
+    // Production: store in Cloudflare R2
+    if (r2IsConfigured()) {
+      const url = await uploadToR2(`uploads/${filename}`, buffer, CONTENT_TYPES[detectedExt]);
+      return NextResponse.json({ url, success: true });
+    }
+
+    // Local fallback: store on disk
+    const uploadDir = path.join(process.cwd(), "public", "uploads");
+    await mkdir(uploadDir, { recursive: true });
+    await writeFile(path.join(uploadDir, filename), buffer);
 
     return NextResponse.json({ url: `/uploads/${filename}`, success: true });
-  } catch {
+  } catch (error) {
+    console.error("Upload error:", error);
     return NextResponse.json({ error: "Image upload failed" }, { status: 500 });
   }
 }
