@@ -84,7 +84,11 @@ export async function POST(req: NextRequest) {
       hasTenant: false,
       redirectTo: "/onboarding",
     });
-  } catch {
-    return NextResponse.json({ error: "Registration failed. Please try again." }, { status: 500 });
+    } catch (error) {
+    console.error("Register error:", error);
+    return NextResponse.json(
+      { error: "Registration failed. Please try again.", detail: String(error) },
+      { status: 500 }
+    );
   }
 }
