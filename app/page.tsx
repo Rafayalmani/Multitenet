@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAuthenticatedUser } from "@/lib/session";
 import LandingTemplateShowcase from "@/components/LandingTemplateShowcase";
+import ZelyoMark from "@/components/ZelyoMark";
 import {
   ArrowRight,
   MessageCircle,
@@ -25,7 +26,7 @@ export default async function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 font-serif font-bold text-xl text-[#111111]">
             <div className="w-8 h-8 rounded-lg bg-[#18181B] text-white flex items-center justify-center font-mono text-xs">
-              Z
+             <ZelyoMark />
             </div>
             <span>Zeylo</span>
           </Link>
@@ -248,10 +249,10 @@ export default async function HomePage() {
       <footer className="mt-auto border-t border-zinc-200 bg-white py-8 px-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2 font-serif font-bold text-sm text-[#111111]">
-            <Layers className="w-4 h-4 text-[#18181B]" />
+            <ZelyoMark />
             <span>Zeylo</span>
           </div>
-          <p>© {new Date().getFullYear()} Zeylo — Pakistani Small Business Storefronts</p>
+          <p>© {new Date().getFullYear()} Zeylo Storefronts</p>
         </div>
       </footer>
     </main>

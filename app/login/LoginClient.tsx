@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AlertCircle, ShieldCheck, ArrowRight } from "lucide-react";
+import ZelyoMark from "@/components/ZelyoMark";
 
 const ERROR_MESSAGES: Record<string, string> = {
   GoogleNotConfigured:
@@ -26,9 +27,7 @@ export default function LoginClient({ googleConfigured }: { googleConfigured: bo
       <div className="hidden lg:flex lg:col-span-5 bg-[#18181B] text-[#FAF8F5] p-10 flex-col justify-between">
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5 font-serif font-bold text-xl text-white">
-            <div className="w-8 h-8 rounded-lg bg-white text-[#18181B] flex items-center justify-center font-mono text-xs">
-              Z
-            </div>
+             <ZelyoMark />
             <span>Zeylo</span>
           </Link>
         </div>

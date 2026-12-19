@@ -23,6 +23,7 @@ import {
 import { slugifySubdomain, validateSubdomain } from "@/lib/subdomain";
 import { WEBSITE_TEMPLATES, getTemplateSpec } from "@/components/storefront/template-catalog";
 import TemplateLayoutPreview from "@/components/storefront/TemplateLayoutPreview";
+import ZelyoMark from "@/components/ZelyoMark";
 
 const PAKISTANI_CITIES = [
   "Lahore",
@@ -305,7 +306,7 @@ export default function OnboardingClient({
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex items-center gap-2.5 font-serif font-bold text-lg text-[#111111]">
             <div className="w-8 h-8 rounded-lg bg-[#18181B] text-white flex items-center justify-center font-mono text-xs">
-              Z
+               <ZelyoMark />
             </div>
             <span>Zeylo Setup</span>
           </Link>
