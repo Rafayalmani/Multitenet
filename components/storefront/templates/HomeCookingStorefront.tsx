@@ -155,27 +155,30 @@ export default function HomeCookingStorefront({
         </div>
       )}
 
-      {/* Home Kitchen Warm Hero */}
-      <section className="bg-gradient-to-br from-[#FFF9F0] via-[#FEF3C7]/45 to-[#FFEDD5]/60 border-b border-[#EADBC8]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-          <div className={`grid grid-cols-1 ${tenant.bannerUrl ? "lg:grid-cols-12" : ""} gap-8 lg:gap-12 items-center`}>
-            <div className={tenant.bannerUrl ? "lg:col-span-6 space-y-5" : "max-w-2xl mx-auto text-center space-y-5"}>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-white border border-[#EADBC8] text-[#9A3412]">
+      {/* Home Kitchen Warm Hero (Front or Background Image Mode) */}
+      {tenant.bannerUrl && tenant.heroImageStyle === "background" ? (
+        <section className="relative min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] flex items-center border-b border-[#EADBC8] overflow-hidden bg-[#1C1917] text-white">
+          <img
+            src={tenant.bannerUrl}
+            alt={tenant.storeName}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/40 sm:bg-gradient-to-r sm:from-black/85 sm:via-black/55 sm:to-black/20" />
+          <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="max-w-xl space-y-4">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-white text-[#9A3412]">
                 <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
                 <span>{tenant.heroBadge || "Fresh Homemade Meals"}</span>
               </span>
-
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1C1917] leading-[1.12]">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
                 {tenant.tagline || `Ghar Ka Khana Made Fresh by ${tenant.storeName}`}
               </h1>
-
               {tenant.description && (
-                <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p className="text-sm sm:text-base text-[#FEF3C7] leading-relaxed">
                   {tenant.description}
                 </p>
               )}
-
-              <div className={`flex flex-wrap items-center gap-3 pt-1 ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#dishes"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-bold shadow-xs hover:opacity-95"
@@ -183,47 +186,102 @@ export default function HomeCookingStorefront({
                 >
                   <span>{tenant.heroCtaText || "View Today's Menu"}</span>
                 </a>
-
                 {cleanWhatsapp && (
                   <button
                     type="button"
                     onClick={() => setTiffinModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6BFA6] text-[#1C1917] text-xs sm:text-sm font-semibold hover:bg-[#FEF3C7]/40"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#1C1917] text-xs sm:text-sm font-semibold hover:bg-[#FFF9F0]"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>Tiffin / Catering Inquiry</span>
                   </button>
                 )}
               </div>
-
-              <div className={`flex flex-wrap items-center gap-4 pt-1 text-xs text-[#78350F] font-medium ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#FDE68A] font-medium">
                 {tenant.openingHours && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C2410C]" /> {tenant.openingHours}
+                    <Clock className="w-3.5 h-3.5" /> {tenant.openingHours}
                   </span>
                 )}
                 {(tenant.address || tenant.city) && (
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#C2410C]" /> {[tenant.address, tenant.city].filter(Boolean).join(", ")}
+                    <MapPin className="w-3.5 h-3.5" /> {[tenant.address, tenant.city].filter(Boolean).join(", ")}
                   </span>
                 )}
               </div>
             </div>
+          </div>
+        </section>
+      ) : (
+        <section className="bg-gradient-to-br from-[#FFF9F0] via-[#FEF3C7]/45 to-[#FFEDD5]/60 border-b border-[#EADBC8]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16">
+            <div className={`grid grid-cols-1 ${tenant.bannerUrl ? "lg:grid-cols-12" : ""} gap-7 lg:gap-12 items-center`}>
+              {tenant.bannerUrl && (
+                <div className="lg:col-span-6 lg:order-2">
+                  <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[5/4] w-full rounded-3xl overflow-hidden border-2 border-[#EADBC8] bg-[#FEF3C7] shadow-sm">
+                    <img
+                      src={tenant.bannerUrl}
+                      alt={tenant.storeName}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                </div>
+              )}
 
-            {tenant.bannerUrl && (
-              <div className="lg:col-span-6">
-                <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[5/4] w-full rounded-3xl overflow-hidden border-2 border-[#EADBC8] bg-[#FEF3C7] shadow-sm">
-                  <img
-                    src={tenant.bannerUrl}
-                    alt={tenant.storeName}
-                    className="w-full h-full object-cover object-center"
-                  />
+              <div className={tenant.bannerUrl ? "lg:col-span-6 lg:order-1 space-y-4 sm:space-y-5" : "max-w-2xl mx-auto text-center space-y-5"}>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-white border border-[#EADBC8] text-[#9A3412]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                  <span>{tenant.heroBadge || "Fresh Homemade Meals"}</span>
+                </span>
+
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1C1917] leading-[1.12]">
+                  {tenant.tagline || `Ghar Ka Khana Made Fresh by ${tenant.storeName}`}
+                </h1>
+
+                {tenant.description && (
+                  <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    {tenant.description}
+                  </p>
+                )}
+
+                <div className={`flex flex-wrap items-center gap-3 pt-1 ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+                  <a
+                    href="#dishes"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-bold shadow-xs hover:opacity-95"
+                    style={{ backgroundColor: themeAccent }}
+                  >
+                    <span>{tenant.heroCtaText || "View Today's Menu"}</span>
+                  </a>
+
+                  {cleanWhatsapp && (
+                    <button
+                      type="button"
+                      onClick={() => setTiffinModalOpen(true)}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6BFA6] text-[#1C1917] text-xs sm:text-sm font-semibold hover:bg-[#FEF3C7]/40"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                      <span>Tiffin / Catering Inquiry</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className={`flex flex-wrap items-center gap-4 pt-1 text-xs text-[#78350F] font-medium ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+                  {tenant.openingHours && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#C2410C]" /> {tenant.openingHours}
+                    </span>
+                  )}
+                  {(tenant.address || tenant.city) && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#C2410C]" /> {[tenant.address, tenant.city].filter(Boolean).join(", ")}
+                    </span>
+                  )}
                 </div>
               </div>
-            )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Menu Filter & Search */}
       <main id="dishes" className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 space-y-10">

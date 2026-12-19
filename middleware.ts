@@ -27,7 +27,7 @@ export function middleware(req: NextRequest) {
   const hostname = req.headers.get("host") ?? "";
 
   const host = hostname.split(":")[0].toLowerCase();
-  const root = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || "zora.site").toLowerCase();
+  const root = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || "zelyo.site").toLowerCase();
 
   let subdomain = "";
   if (host.endsWith(`.${root}`)) {

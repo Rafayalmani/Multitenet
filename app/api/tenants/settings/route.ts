@@ -134,6 +134,11 @@ export async function PATCH(req: NextRequest) {
       updateData.heroCtaText = sanitizeText(body.heroCtaText, 40);
     }
 
+    if (body.heroImageStyle !== undefined) {
+      const styleVal = String(body.heroImageStyle).trim().toLowerCase();
+      updateData.heroImageStyle = ["front", "background"].includes(styleVal) ? styleVal : "front";
+    }
+
     if (body.description !== undefined) {
       updateData.description = sanitizeText(body.description, 500);
     }

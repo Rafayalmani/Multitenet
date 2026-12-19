@@ -7,11 +7,11 @@ import { WEBSITE_TEMPLATES } from "./storefront/template-catalog";
 import TemplateLayoutPreview from "./storefront/TemplateLayoutPreview";
 
 const DEMO_BRANDS: Record<string, { name: string; subdomain: string; city: string }> = {
-  nail_studio: { name: "Lilypad Nails Studio", subdomain: "lilypad.zora.site", city: "Islamabad" },
-  stitch_atelier: { name: "Noor Stitch Atelier", subdomain: "noorstitch.zora.site", city: "Lahore" },
-  clothing_cream: { name: "Khaas Linen Studio", subdomain: "khaas.zora.site", city: "Karachi" },
-  restaurant: { name: "Saffron Grill & Cafe", subdomain: "saffrongrill.zora.site", city: "Lahore" },
-  home_cooking: { name: "Ammi's Home Kitchen", subdomain: "ammiskitchen.zora.site", city: "Islamabad" },
+  nail_studio: { name: "Lilypad Nails Studio", subdomain: "lilypad.zelyo.site", city: "Islamabad" },
+  stitch_atelier: { name: "Noor Stitch Atelier", subdomain: "noorstitch.zelyo.site", city: "Lahore" },
+  clothing_cream: { name: "Khaas Linen Studio", subdomain: "khaas.zelyo.site", city: "Karachi" },
+  restaurant: { name: "Saffron Grill & Cafe", subdomain: "saffrongrill.zelyo.site", city: "Lahore" },
+  home_cooking: { name: "Ammi's Home Kitchen", subdomain: "ammiskitchen.zelyo.site", city: "Islamabad" },
 };
 
 export default function LandingTemplateShowcase({ isLoggedIn }: { isLoggedIn: boolean }) {

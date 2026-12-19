@@ -123,7 +123,7 @@ export default function StorefrontFooter({
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs opacity-75">
           <p>© {new Date().getFullYear()} {tenant.storeName}. Cash on Delivery across Pakistan.</p>
-          <p className="text-[11px]">Powered by Zora</p>
+          <p className="text-[11px]">Powered by Zeylo</p>
         </div>
       </div>
     </footer>

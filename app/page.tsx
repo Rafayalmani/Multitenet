@@ -27,7 +27,7 @@ export default async function HomePage() {
             <div className="w-8 h-8 rounded-lg bg-[#18181B] text-white flex items-center justify-center font-mono text-xs">
               Z
             </div>
-            <span>Zora</span>
+            <span>Zeylo</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-zinc-600">
@@ -77,7 +77,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-300 text-xs font-mono text-zinc-700">
-                <span>brandname.zora.site</span>
+                <span>brandname.zelyo.site</span>
                 <span className="text-zinc-300">•</span>
                 <span>WhatsApp + Cash on Delivery</span>
               </div>
@@ -129,7 +129,7 @@ export default async function HomePage() {
                     Storefront Platform
                   </span>
                   <span className="text-[11px] font-mono text-zinc-500 bg-[#FAF8F5] border border-zinc-200 px-2.5 py-0.5 rounded-md">
-                    .zora.site
+                    .zelyo.site
                   </span>
                 </div>
 
@@ -186,7 +186,7 @@ export default async function HomePage() {
             <span className="text-xs font-mono font-bold text-zinc-500">STEP 01</span>
             <h3 className="font-serif text-lg font-bold text-[#111111]">Enter Business Info</h3>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Sign in with Google or Email, pick your business name, and reserve <span className="font-mono text-[#111111]">yourbrand.zora.site</span>.
+              Sign in with Google, pick your business name &amp; website design, and reserve <span className="font-mono text-[#111111]">yourbrand.zelyo.site</span>.
             </p>
           </div>
 
@@ -249,9 +249,9 @@ export default async function HomePage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2 font-serif font-bold text-sm text-[#111111]">
             <Layers className="w-4 h-4 text-[#18181B]" />
-            <span>Zora</span>
+            <span>Zeylo</span>
           </div>
-          <p>© {new Date().getFullYear()} Zora — Pakistani Small Business Storefronts</p>
+          <p>© {new Date().getFullYear()} Zeylo — Pakistani Small Business Storefronts</p>
         </div>
       </footer>
     </main>

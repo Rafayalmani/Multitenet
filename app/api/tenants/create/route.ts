@@ -84,6 +84,8 @@ export async function POST(req: NextRequest) {
 
     const rawThemeColor = typeof body.themeColor === "string" ? body.themeColor.trim() : "#18181b";
     const themeColor = isValidHexColor(rawThemeColor) ? rawThemeColor : "#18181b";
+    const rawHeroStyle = typeof body.heroImageStyle === "string" ? body.heroImageStyle.trim().toLowerCase() : "front";
+    const heroImageStyle = ["front", "background"].includes(rawHeroStyle) ? rawHeroStyle : "front";
 
     const rawWhatsapp = typeof body.whatsapp === "string" ? body.whatsapp.trim() : user.phone || "";
     const whatsapp = rawWhatsapp ? normalizePhone(rawWhatsapp) : null;
@@ -156,6 +158,7 @@ export async function POST(req: NextRequest) {
           tagline: tagline || `Welcome to ${storeName}`,
           heroBadge,
           heroCtaText,
+          heroImageStyle,
           description,
           announcement,
           logoUrl: logoCheck.url,

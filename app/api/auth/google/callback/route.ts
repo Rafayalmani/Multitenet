@@ -24,12 +24,12 @@ export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
   const state = req.nextUrl.searchParams.get("state");
   const oauthError = req.nextUrl.searchParams.get("error");
-  const storedState = req.cookies.get("zora_oauth_state")?.value;
-  const preferredTemplate = req.cookies.get("zora_preferred_template")?.value;
+  const storedState = req.cookies.get("zeylo_oauth_state")?.value;
+  const preferredTemplate = req.cookies.get("zeylo_preferred_template")?.value;
 
   const clearStateCookies = (res: NextResponse) => {
-    res.cookies.set("zora_oauth_state", "", { maxAge: 0, path: "/" });
-    res.cookies.set("zora_preferred_template", "", { maxAge: 0, path: "/" });
+    res.cookies.set("zeylo_oauth_state", "", { maxAge: 0, path: "/" });
+    res.cookies.set("zeylo_preferred_template", "", { maxAge: 0, path: "/" });
     return res;
   };
 

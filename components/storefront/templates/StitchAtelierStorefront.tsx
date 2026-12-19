@@ -176,32 +176,33 @@ export default function StitchAtelierStorefront({
         </div>
       )}
 
-      {/* Soft Blush Atelier Hero */}
-      <section className="bg-gradient-to-br from-[#FBF6F3] via-[#F9ECEF] to-[#F7E4EA] border-b border-[#EAD5DC]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className={`grid grid-cols-1 ${tenant.bannerUrl ? "lg:grid-cols-12" : ""} gap-8 lg:gap-12 items-center`}>
-            <div className={tenant.bannerUrl ? "lg:col-span-6 space-y-5" : "max-w-2xl mx-auto text-center space-y-5"}>
-              <div className={!tenant.bannerUrl ? "flex justify-center" : ""}>
-                <span
-                  className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full border border-dashed bg-white/80"
-                  style={{ color: themeAccent, borderColor: themeAccent }}
-                >
-                  <Scissors className="w-3 h-3" />
-                  <span>{tenant.heroBadge || "Made to Measure & Ready-to-Wear"}</span>
-                </span>
-              </div>
-
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#2C1F24] leading-[1.15]">
+      {/* Soft Blush Atelier Hero (Front or Background Image Mode) */}
+      {tenant.bannerUrl && tenant.heroImageStyle === "background" ? (
+        <section className="relative min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] flex items-center border-b border-[#EAD5DC] overflow-hidden bg-[#2C1F24] text-white">
+          <img
+            src={tenant.bannerUrl}
+            alt={tenant.storeName}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F24]/90 via-[#2C1F24]/60 to-[#2C1F24]/45 sm:bg-gradient-to-r sm:from-[#2C1F24]/90 sm:via-[#2C1F24]/65 sm:to-[#2C1F24]/25" />
+          <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="max-w-xl space-y-4">
+              <span
+                className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full border border-dashed bg-white/95"
+                style={{ color: themeAccent, borderColor: themeAccent }}
+              >
+                <Scissors className="w-3 h-3" />
+                <span>{tenant.heroBadge || "Made to Measure & Ready-to-Wear"}</span>
+              </span>
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
                 {tenant.tagline || `Homemade Stitching & Designs by ${tenant.storeName}`}
               </h1>
-
               {tenant.description && (
-                <p className="text-sm sm:text-base text-[#6E535C] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p className="text-sm sm:text-base text-[#F7E4EA] leading-relaxed">
                   {tenant.description}
                 </p>
               )}
-
-              <div className={`flex flex-wrap items-center gap-3 pt-1 ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#collection"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95"
@@ -210,45 +211,94 @@ export default function StitchAtelierStorefront({
                   <span>{tenant.heroCtaText || "View Outfits"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
-
                 {cleanWhatsapp && (
                   <button
                     type="button"
                     onClick={() => openCustomStitchModal()}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6B9C2] text-[#2C1F24] text-sm font-semibold hover:bg-[#F7E4EA]/50"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6B9C2] text-[#2C1F24] text-sm font-semibold hover:bg-[#F7E4EA]"
                   >
                     <Ruler className="w-4 h-4" style={{ color: themeAccent }} />
                     <span>Custom Stitching via WhatsApp</span>
                   </button>
                 )}
               </div>
-
-              <div className={`flex flex-wrap items-center gap-5 pt-2 text-xs text-[#6E535C] ${!tenant.bannerUrl ? "justify-center" : ""}`}>
-                <span className="inline-flex items-center gap-1.5">
-                  <Scissors className="w-3.5 h-3.5" style={{ color: themeAccent }} /> Custom Sizing Available
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5" style={{ color: themeAccent }} /> Cash on Delivery Pakistan
-                </span>
-              </div>
             </div>
-
-            {tenant.bannerUrl && (
-              <div className="lg:col-span-6">
-                <div className="p-2.5 bg-white rounded-3xl border border-dashed border-[#C56A81] shadow-sm">
-                  <div className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-[#F7E4EA]">
-                    <img
-                      src={tenant.bannerUrl}
-                      alt={tenant.storeName}
-                      className="w-full h-full object-cover object-center"
-                    />
+          </div>
+        </section>
+      ) : (
+        <section className="bg-gradient-to-br from-[#FBF6F3] via-[#F9ECEF] to-[#F7E4EA] border-b border-[#EAD5DC]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-18">
+            <div className={`grid grid-cols-1 ${tenant.bannerUrl ? "lg:grid-cols-12" : ""} gap-7 lg:gap-12 items-center`}>
+              {tenant.bannerUrl && (
+                <div className="lg:col-span-6 lg:order-2">
+                  <div className="p-2 sm:p-2.5 bg-white rounded-3xl border border-dashed border-[#C56A81] shadow-sm">
+                    <div className="aspect-[16/10] sm:aspect-[4/3] lg:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-[#F7E4EA]">
+                      <img
+                        src={tenant.bannerUrl}
+                        alt={tenant.storeName}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
                   </div>
                 </div>
+              )}
+
+              <div className={tenant.bannerUrl ? "lg:col-span-6 lg:order-1 space-y-4 sm:space-y-5" : "max-w-2xl mx-auto text-center space-y-5"}>
+                <div className={!tenant.bannerUrl ? "flex justify-center" : ""}>
+                  <span
+                    className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full border border-dashed bg-white/80"
+                    style={{ color: themeAccent, borderColor: themeAccent }}
+                  >
+                    <Scissors className="w-3 h-3" />
+                    <span>{tenant.heroBadge || "Made to Measure & Ready-to-Wear"}</span>
+                  </span>
+                </div>
+
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#2C1F24] leading-[1.15]">
+                  {tenant.tagline || `Homemade Stitching & Designs by ${tenant.storeName}`}
+                </h1>
+
+                {tenant.description && (
+                  <p className="text-sm sm:text-base text-[#6E535C] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    {tenant.description}
+                  </p>
+                )}
+
+                <div className={`flex flex-wrap items-center gap-3 pt-1 ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+                  <a
+                    href="#collection"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95"
+                    style={{ backgroundColor: themeAccent }}
+                  >
+                    <span>{tenant.heroCtaText || "View Outfits"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+
+                  {cleanWhatsapp && (
+                    <button
+                      type="button"
+                      onClick={() => openCustomStitchModal()}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6B9C2] text-[#2C1F24] text-sm font-semibold hover:bg-[#F7E4EA]/50"
+                    >
+                      <Ruler className="w-4 h-4" style={{ color: themeAccent }} />
+                      <span>Custom Stitching via WhatsApp</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className={`flex flex-wrap items-center gap-5 pt-2 text-xs text-[#6E535C] ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Scissors className="w-3.5 h-3.5" style={{ color: themeAccent }} /> Custom Sizing Available
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5" style={{ color: themeAccent }} /> Cash on Delivery Pakistan
+                  </span>
+                </div>
               </div>
-            )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Collection & Filtering */}
       <main id="collection" className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 space-y-8">

@@ -6,12 +6,12 @@ type Bucket = {
 };
 
 const globalForRateLimit = globalThis as unknown as {
-  zoraRateBuckets?: Map<string, Bucket>;
+  zeyloRateBuckets?: Map<string, Bucket>;
 };
 
-const buckets = globalForRateLimit.zoraRateBuckets ?? new Map<string, Bucket>();
-if (!globalForRateLimit.zoraRateBuckets) {
-  globalForRateLimit.zoraRateBuckets = buckets;
+const buckets = globalForRateLimit.zeyloRateBuckets ?? new Map<string, Bucket>();
+if (!globalForRateLimit.zeyloRateBuckets) {
+  globalForRateLimit.zeyloRateBuckets = buckets;
 }
 
 // Periodically prune expired buckets to keep memory bounded

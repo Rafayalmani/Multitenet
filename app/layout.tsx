@@ -7,9 +7,9 @@ import "./globals.css";
 import "./themes.css";
 
 export const metadata: Metadata = {
-  title: "Zora — Create Your Pakistani Business Website in Minutes",
+  title: "Zeylo — Create Your Pakistani Business Website in Minutes",
   description:
-    "Launch custom storefronts for clothing, nail studios, stitching boutiques, restaurants, and homemade kitchens with WhatsApp & COD checkout.",
+    "Launch custom storefronts at yourbrand.zelyo.site for clothing, nail studios, stitching boutiques, restaurants, and homemade kitchens with WhatsApp & COD checkout.",
 };
 
 export const viewport = {

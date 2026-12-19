@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "sandbase-api-key",
+      "description": "Sandbase API key (use a newly rotated key)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "sandbase": {
+      "type": "http",
+      "url": "https://api.sandbase.ai/v1/mcp",
+      "headers": {
+        "Authorization": "${input:sandbase-api-key}"
+      }
+    }
+  }
+}

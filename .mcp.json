@@ -1,0 +1,14 @@
+{
+	"mcpServers": {
+		"sandbase": {
+			"type": "http",
+			"url": "https://api.sandbase.ai/v1/mcp",
+			"tools": [
+				"*"
+			],
+			"headers": {
+				"Authorization": "${SANDBASE_API_KEY}"
+			}
+		}
+	}
+}

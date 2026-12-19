@@ -32,7 +32,7 @@ export function CartProvider({
 }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const storageKey = `zora_cart_${subdomain}`;
+  const storageKey = `zeylo_cart_${subdomain}`;
 
   // Load cart from localStorage
   useEffect(() => {

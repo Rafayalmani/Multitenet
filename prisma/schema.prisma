@@ -18,6 +18,7 @@ model Tenant {
   tagline         String?
   heroBadge       String?
   heroCtaText     String?
+  heroImageStyle  String    @default("front") // front | background
   description     String?
   announcement    String?
   logoUrl         String?
@@ -46,7 +47,7 @@ model User {
   name      String?
   password  String?
   avatarUrl String?
-  provider  String   @default("credentials") // credentials | google
+  provider  String   @default("google") // google
   tenantId  String?
   tenant    Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())

@@ -12,6 +12,7 @@ import {
   ExternalLink,
   Globe,
   Image as ImageIcon,
+  Info,
 } from "lucide-react";
 import { WEBSITE_TEMPLATES, getTemplateSpec } from "@/components/storefront/template-catalog";
 
@@ -31,6 +32,9 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
 
   const [storeName, setStoreName] = useState(tenant.storeName);
   const [templateId, setTemplateId] = useState(tenant.templateId || "clothing_cream");
+  const [heroImageStyle, setHeroImageStyle] = useState<"front" | "background">(
+    tenant.heroImageStyle === "background" ? "background" : "front"
+  );
   const [themeColor, setThemeColor] = useState(tenant.themeColor || "#18181b");
   const [tagline, setTagline] = useState(tenant.tagline || "");
   const [heroBadge, setHeroBadge] = useState(tenant.heroBadge || "");
@@ -53,7 +57,7 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "zora.site";
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "zelyo.site";
 
   const handleImageUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -104,6 +108,7 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
         body: JSON.stringify({
           storeName: storeName.trim(),
           templateId,
+          heroImageStyle,
           themeColor,
           tagline: tagline.trim() || null,
           heroBadge: heroBadge.trim() || null,
@@ -142,9 +147,9 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111111]">Design & Settings</h2>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111111]">Design &amp; Settings</h2>
           <p className="text-xs sm:text-sm text-zinc-500">
-            Switch your storefront design, upload a responsive hero photo, and manage business details
+            Switch your storefront design, choose front/background hero placement, and upload high-resolution images
           </p>
         </div>
 
@@ -180,11 +185,57 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
       <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-6 space-y-6">
           <div className="bg-white rounded-2xl border border-zinc-200 p-5 sm:p-6 space-y-5 shadow-xs">
-            <h3 className="font-serif text-base font-bold text-[#111111]">Brand Logo & Hero Image</h3>
+            <h3 className="font-serif text-base font-bold text-[#111111]">Brand Logo &amp; Hero Image</h3>
+
+            <div className="p-3 rounded-xl bg-[#FAF8F5] border border-zinc-200 flex items-start gap-2 text-[11px] text-zinc-600">
+              <Info className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
+              <span>
+                Use sharp, high-quality images for best results: Hero Banner{" "}
+                <strong>1600 × 900 px</strong> (or 1200 × 800 px), Logo{" "}
+                <strong>512 × 512 px</strong> square.
+              </span>
+            </div>
+
+            {/* Hero Image Placement Toggle */}
+            <div>
+              <label className="block text-xs font-semibold text-zinc-700 mb-2">
+                Hero Image Placement (Mobile &amp; Desktop)
+              </label>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setHeroImageStyle("front")}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    heroImageStyle === "front"
+                      ? "border-[#18181B] bg-[#FAF8F5] ring-2 ring-[#18181B]"
+                      : "border-zinc-200 hover:border-zinc-400"
+                  }`}
+                >
+                  <span className="font-bold text-xs text-[#111111] block">Front Showcase</span>
+                  <span className="text-[11px] text-zinc-500 block mt-0.5">
+                    Framed beside headline
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroImageStyle("background")}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    heroImageStyle === "background"
+                      ? "border-[#18181B] bg-[#FAF8F5] ring-2 ring-[#18181B]"
+                      : "border-zinc-200 hover:border-zinc-400"
+                  }`}
+                >
+                  <span className="font-bold text-xs text-[#111111] block">Background Cover</span>
+                  <span className="text-[11px] text-zinc-500 block mt-0.5">
+                    Full-bleed behind text
+                  </span>
+                </button>
+              </div>
+            </div>
 
             <div>
               <label className="block text-xs font-semibold text-zinc-700 mb-2">
-                Hero Section Photo (Fits mobile & desktop)
+                Hero Section Photo (Recommended: 1600 × 900 px)
               </label>
               <input
                 ref={bannerInputRef}
@@ -209,7 +260,7 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
                   <div className="text-center p-4 text-zinc-500">
                     <ImageIcon className="w-7 h-7 mx-auto mb-1.5" />
                     <span className="text-xs font-semibold block text-[#111111]">Upload Custom Hero Image</span>
-                    <span className="text-[11px] text-zinc-400">JPG, PNG or WebP (max 5MB)</span>
+                    <span className="text-[11px] text-zinc-400">1600 × 900 px JPG, PNG or WebP (max 5MB)</span>
                   </div>
                 )}
               </div>
@@ -232,7 +283,9 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
             </div>
 
             <div className="pt-2 border-t border-zinc-200">
-              <label className="block text-xs font-semibold text-zinc-700 mb-2">Logo</label>
+              <label className="block text-xs font-semibold text-zinc-700 mb-2">
+                Logo (Recommended: 512 × 512 px square)
+              </label>
               <div className="flex items-center gap-4">
                 <div
                   onClick={() => logoInputRef.current?.click()}
@@ -274,9 +327,8 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
             </div>
           </div>
 
-          {/* All 5 Website Designs */}
           <div className="bg-white rounded-2xl border border-zinc-200 p-5 sm:p-6 space-y-5 shadow-xs">
-            <h3 className="font-serif text-base font-bold text-[#111111]">Website Design & Accent Theme</h3>
+            <h3 className="font-serif text-base font-bold text-[#111111]">Website Design &amp; Accent Theme</h3>
 
             <div className="grid grid-cols-1 gap-2.5">
               {WEBSITE_TEMPLATES.map((tpl) => {
@@ -345,7 +397,7 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
         </div>
 
         <div className="lg:col-span-6 bg-white rounded-2xl border border-zinc-200 p-5 sm:p-6 space-y-4 shadow-xs">
-          <h3 className="font-serif text-base font-bold text-[#111111]">Hero Copy & Business Details</h3>
+          <h3 className="font-serif text-base font-bold text-[#111111]">Hero Copy &amp; Business Details</h3>
 
           <div>
             <label className="block text-xs font-semibold text-zinc-700 mb-1">Business Name</label>
@@ -508,7 +560,7 @@ export default function SettingsForm({ tenant }: { tenant: Tenant }) {
                   <span>Saving...</span>
                 </>
               ) : (
-                <span>Save Website Design & Settings</span>
+                <span>Save Website Design &amp; Settings</span>
               )}
             </button>
           </div>

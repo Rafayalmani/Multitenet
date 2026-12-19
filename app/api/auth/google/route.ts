@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
   authUrl.searchParams.set("prompt", "select_account");
 
   const res = NextResponse.redirect(authUrl.toString());
-  res.cookies.set("zora_oauth_state", state, {
+  res.cookies.set("zeylo_oauth_state", state, {
     httpOnly: true,
     secure: shouldUseSecureCookie(),
     sameSite: "lax",
@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   });
 
   if (templateParam && /^[a-z0-9_-]{2,30}$/i.test(templateParam)) {
-    res.cookies.set("zora_preferred_template", templateParam, {
+    res.cookies.set("zeylo_preferred_template", templateParam, {
       httpOnly: true,
       secure: shouldUseSecureCookie(),
       sameSite: "lax",

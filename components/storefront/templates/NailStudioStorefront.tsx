@@ -238,30 +238,30 @@ export default function NailStudioStorefront({
         </div>
       )}
 
-      {/* Baby Pink Boutique Hero */}
-      <section className="relative bg-gradient-to-b from-[#FDE8EE] via-[#FFF4F7] to-[#FDFAF2] border-b-2 border-[#231B1E]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-          <div className={`grid grid-cols-1 ${tenant.bannerUrl ? "lg:grid-cols-12" : ""} gap-8 lg:gap-12 items-center`}>
-            <div className={tenant.bannerUrl ? "lg:col-span-6 space-y-5" : "max-w-2xl mx-auto text-center space-y-5"}>
-              {/* Signature Ribbon SVG Badge */}
-              <div className={!tenant.bannerUrl ? "flex justify-center" : ""}>
-                <CustomsRibbonSvg
-                  label={tenant.heroBadge || "CUSTOMS OPEN ✓"}
-                  accentColor={themeAccent}
-                />
-              </div>
-
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#231B1E] leading-[1.12]">
+      {/* Baby Pink Boutique Hero (Front or Background Image Mode) */}
+      {tenant.bannerUrl && tenant.heroImageStyle === "background" ? (
+        <section className="relative min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] flex items-center border-b-2 border-[#231B1E] overflow-hidden bg-[#231B1E] text-white">
+          <img
+            src={tenant.bannerUrl}
+            alt={tenant.storeName}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#231B1E]/90 via-[#231B1E]/60 to-[#231B1E]/45 sm:bg-gradient-to-r sm:from-[#231B1E]/90 sm:via-[#231B1E]/65 sm:to-[#231B1E]/25" />
+          <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div className="max-w-xl space-y-4">
+              <CustomsRibbonSvg
+                label={tenant.heroBadge || "CUSTOMS OPEN ✓"}
+                accentColor={themeAccent}
+              />
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
                 {tenant.tagline || `Handcrafted Press-On Nails by ${tenant.storeName}`}
               </h1>
-
               {tenant.description && (
-                <p className="text-sm sm:text-base text-[#5A474D] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                <p className="text-sm sm:text-base text-[#FDE8EE] leading-relaxed">
                   {tenant.description}
                 </p>
               )}
-
-              <div className={`flex flex-wrap items-center gap-3 pt-1 ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#sets"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white text-sm font-bold border-2 border-[#231B1E] shadow-[3px_3px_0_#231B1E] hover:translate-y-[-1px] transition-transform"
@@ -270,7 +270,6 @@ export default function NailStudioStorefront({
                   <span>{tenant.heroCtaText || "Browse Nail Sets"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
-
                 {cleanWhatsapp && (
                   <button
                     type="button"
@@ -282,31 +281,78 @@ export default function NailStudioStorefront({
                   </button>
                 )}
               </div>
-
-              <div className={`flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold text-[#5A474D] ${!tenant.bannerUrl ? "justify-center" : ""}`}>
-                <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C56A81]" /> Custom-Sized & Reusable
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-[#C56A81]" /> Cash on Delivery Nationwide
-                </span>
-              </div>
             </div>
+          </div>
+        </section>
+      ) : (
+        <section className="relative bg-gradient-to-b from-[#FDE8EE] via-[#FFF4F7] to-[#FDFAF2] border-b-2 border-[#231B1E]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16">
+            <div className={`grid grid-cols-1 ${tenant.bannerUrl ? "lg:grid-cols-12" : ""} gap-7 lg:gap-12 items-center`}>
+              {tenant.bannerUrl && (
+                <div className="lg:col-span-6 lg:order-2">
+                  <div className="aspect-[16/10] sm:aspect-[4/3] lg:aspect-[5/4] w-full rounded-3xl overflow-hidden border-2 border-[#231B1E] bg-[#FADCE6] shadow-[4px_4px_0_#231B1E] sm:shadow-[6px_6px_0_#231B1E]">
+                    <img
+                      src={tenant.bannerUrl}
+                      alt={tenant.storeName}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                </div>
+              )}
 
-            {tenant.bannerUrl && (
-              <div className="lg:col-span-6">
-                <div className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4] w-full rounded-3xl overflow-hidden border-2 border-[#231B1E] bg-[#FADCE6] shadow-[6px_6px_0_#231B1E]">
-                  <img
-                    src={tenant.bannerUrl}
-                    alt={tenant.storeName}
-                    className="w-full h-full object-cover object-center"
+              <div className={tenant.bannerUrl ? "lg:col-span-6 lg:order-1 space-y-4 sm:space-y-5" : "max-w-2xl mx-auto text-center space-y-5"}>
+                <div className={!tenant.bannerUrl ? "flex justify-center" : ""}>
+                  <CustomsRibbonSvg
+                    label={tenant.heroBadge || "CUSTOMS OPEN ✓"}
+                    accentColor={themeAccent}
                   />
                 </div>
+
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#231B1E] leading-[1.12]">
+                  {tenant.tagline || `Handcrafted Press-On Nails by ${tenant.storeName}`}
+                </h1>
+
+                {tenant.description && (
+                  <p className="text-sm sm:text-base text-[#5A474D] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    {tenant.description}
+                  </p>
+                )}
+
+                <div className={`flex flex-wrap items-center gap-3 pt-1 ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+                  <a
+                    href="#sets"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white text-sm font-bold border-2 border-[#231B1E] shadow-[3px_3px_0_#231B1E] hover:translate-y-[-1px] transition-transform"
+                    style={{ backgroundColor: themeAccent }}
+                  >
+                    <span>{tenant.heroCtaText || "Browse Nail Sets"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+
+                  {cleanWhatsapp && (
+                    <button
+                      type="button"
+                      onClick={() => setCustomModalOpen(true)}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FDFAF2] border-2 border-[#231B1E] text-[#231B1E] text-sm font-bold shadow-[3px_3px_0_#231B1E] hover:bg-[#FADCE6] transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                      <span>Custom Set on WhatsApp</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className={`flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold text-[#5A474D] ${!tenant.bannerUrl ? "justify-center" : ""}`}>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#C56A81]" /> Custom-Sized &amp; Reusable
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-[#C56A81]" /> Cash on Delivery Nationwide
+                  </span>
+                </div>
               </div>
-            )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Catalog Section */}
       <main id="sets" className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 space-y-8">

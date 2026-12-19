@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { cache } from "react";
 import { prisma } from "./prisma";
 
-export const SESSION_COOKIE_NAME = "zora_session";
+export const SESSION_COOKIE_NAME = "zeylo_session";
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days persistent login
 
 function getSecretKey(): Uint8Array {
@@ -12,7 +12,7 @@ function getSecretKey(): Uint8Array {
     if (process.env.NODE_ENV === "production") {
       throw new Error("SESSION_SECRET must be set to at least 32 characters in production.");
     }
-    return new TextEncoder().encode("zora_local_dev_only_secret_key_change_in_production_32");
+    return new TextEncoder().encode("zeylo_local_dev_only_secret_key_change_in_production_32");
   }
   return new TextEncoder().encode(secret);
 }
